@@ -1,0 +1,76 @@
+{
+  "stage": "B - Baseline Models",
+  "python_executable": "C:\\Users\\USER\\anaconda3\\python.exe",
+  "sample_size": 300,
+  "sampling_method": "top_total_sales_d1_to_d1913_only",
+  "training_period": "d_1 to d_1913",
+  "lightgbm_train_window": "d_29 to d_1913",
+  "lightgbm_train_rows": 565500,
+  "lightgbm_best_iteration": 266,
+  "lightgbm_forecast_mode": "recursive_28_day",
+  "lightgbm_features": [
+    "store_id",
+    "item_id",
+    "dept_id",
+    "cat_id",
+    "state_id",
+    "lag_1",
+    "lag_7",
+    "lag_14",
+    "lag_28",
+    "roll_mean_7",
+    "roll_mean_28",
+    "roll_std_7",
+    "dow",
+    "day",
+    "month",
+    "is_weekend",
+    "snap",
+    "sell_price"
+  ],
+  "validation_period": "d_1914 to d_1941",
+  "validation_observations": 8400,
+  "valid_rmsse_series": 300,
+  "models": {
+    "seasonal_naive": {
+      "mae": 8.25381,
+      "rmse": 12.812206,
+      "wape_pct": 43.2347,
+      "mean_series_rmsse": 0.818648
+    },
+    "lightgbm": {
+      "mae": 7.469864,
+      "rmse": 10.794882,
+      "wape_pct": 39.1283,
+      "mean_series_rmsse": 0.716225
+    }
+  },
+  "improvement_vs_seasonal_naive_pct": {
+    "mae_pct": 9.5,
+    "rmse_pct": 15.75,
+    "wape_pct": 9.5,
+    "mean_series_rmsse_pct": 12.51
+  },
+  "artifacts": {
+    "model": "models\\baseline_lightgbm_model.txt",
+    "predictions": "reports\\metrics\\baseline_validation_predictions.csv",
+    "metrics": "reports\\metrics\\baseline_comparison.csv",
+    "chart": "reports\\figures\\baseline_model_comparison.png"
+  },
+  "execution_status": "completed_with_verified_training",
+  "rmsse_definition": "Unweighted mean per-series RMSSE using full training history (d_1 to d_1913, including leading zeros) in the naive 1-step MSE denominator. Not official M5 WRMSSE (which is hierarchically weighted by dollar sales across all series).",
+  "rmsse_leading_zero_correction": {
+    "series_with_leading_zeros": 79,
+    "max_leading_zeros_in_series": 914,
+    "total_leading_zeros": 23892,
+    "previous_trimmed_mean_series_rmsse": {
+      "seasonal_naive": 0.794802,
+      "lightgbm": 0.695208
+    },
+    "corrected_full_history_mean_series_rmsse": {
+      "seasonal_naive": 0.818648,
+      "lightgbm": 0.716225
+    }
+  },
+  "sampling_note": "The 300 evaluated series are top-volume product-store series selected using d_1 to d_1913 training volume only. They are not a representative evaluation of the complete M5 dataset (30,490 product-store series, which includes many sparse/intermittent low-volume series)."
+}

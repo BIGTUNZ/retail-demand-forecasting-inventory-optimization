@@ -1,0 +1,149 @@
+{
+  "stage": "C - Inventory Optimization Engine",
+  "simulation_type": "retrospective_simulation_not_actual_walmart_inventory",
+  "actual_dataset_basis": {
+    "source_predictions_file": "reports\\metrics\\baseline_validation_predictions.csv",
+    "validation_period": "d_1914 to d_1941",
+    "date_range": "2016-04-25 to 2016-05-22",
+    "series_count": 300,
+    "actual_demand_source": "sales_train_evaluation.csv (d_1914 to d_1941)",
+    "forecast_source": "lightgbm"
+  },
+  "simulated_assumptions": {
+    "lead_time_days": 7,
+    "service_level": 0.95,
+    "review_period_days": 7,
+    "initial_inventory_days": 7.0,
+    "initial_inventory_override": null,
+    "forecast_col": "lightgbm",
+    "z_score": 1.644854,
+    "opening_inventory_rule": "7.0 days of forecast average daily demand",
+    "review_policy": "periodic-review order-up-to (R, S)"
+  },
+  "formulas": {
+    "avg_daily_demand": "mean(forecast_demand[1..H])",
+    "lead_time_demand": "avg_daily_demand * lead_time_days",
+    "demand_std": "sample std(forecast_demand[1..H], ddof=1)",
+    "safety_stock": "z(service_level) * demand_std * sqrt(lead_time_days + review_period_days)",
+    "reorder_point": "avg_daily_demand * lead_time_days + safety_stock",
+    "target_stock_level": "avg_daily_demand * (lead_time_days + review_period_days) + safety_stock",
+    "recommended_order_qty": "max(0, target_stock_level - inventory_position)",
+    "estimated_excess_inventory": "max(0, ending_inventory - reorder_point)"
+  },
+  "primary_policy_results": {
+    "forecast_source": "lightgbm",
+    "series_count": 300,
+    "horizon_days": 28,
+    "validation_period": "d_1914 to d_1941",
+    "series_with_zero_actual_demand": 18,
+    "series_with_any_stockout": 138,
+    "total_forecast_demand": 173455.17,
+    "total_actual_demand": 160362.0,
+    "total_fulfilled_demand": 151810.8,
+    "total_unfulfilled_demand": 8551.2,
+    "portfolio_fill_rate_pct": 94.67,
+    "mean_series_fill_rate_pct": 95.41,
+    "total_stockout_days": 441,
+    "mean_stockout_days_per_series": 1.47,
+    "total_initial_inventory_simulated": 43363.79,
+    "total_safety_stock": 7408.12,
+    "total_recommended_day1_order_qty": 50771.91,
+    "total_replenishment_ordered": 165493.61,
+    "total_replenishment_received": 127019.2,
+    "total_average_inventory": 31585.3,
+    "total_ending_inventory": 18572.19,
+    "total_ending_on_order": 38474.41,
+    "total_estimated_excess_inventory": 1762.02,
+    "by_category": {
+      "FOODS": {
+        "series_count": 275,
+        "total_actual_demand": 151352.0,
+        "unfulfilled_demand": 8395.5,
+        "portfolio_fill_rate_pct": 94.45,
+        "stockout_days": 428,
+        "ending_inventory": 16898.55,
+        "estimated_excess_inventory": 1712.23
+      },
+      "HOBBIES": {
+        "series_count": 3,
+        "total_actual_demand": 1119.0,
+        "unfulfilled_demand": 0.0,
+        "portfolio_fill_rate_pct": 100.0,
+        "stockout_days": 0,
+        "ending_inventory": 164.71,
+        "estimated_excess_inventory": 0.0
+      },
+      "HOUSEHOLD": {
+        "series_count": 22,
+        "total_actual_demand": 7891.0,
+        "unfulfilled_demand": 155.7,
+        "portfolio_fill_rate_pct": 98.03,
+        "stockout_days": 13,
+        "ending_inventory": 1508.93,
+        "estimated_excess_inventory": 49.79
+      }
+    }
+  },
+  "reference_seasonal_naive_policy_results": {
+    "forecast_source": "seasonal_naive",
+    "series_count": 300,
+    "horizon_days": 28,
+    "validation_period": "d_1914 to d_1941",
+    "series_with_zero_actual_demand": 18,
+    "series_with_any_stockout": 169,
+    "total_forecast_demand": 154996.0,
+    "total_actual_demand": 160362.0,
+    "total_fulfilled_demand": 149359.87,
+    "total_unfulfilled_demand": 11002.13,
+    "portfolio_fill_rate_pct": 93.14,
+    "mean_series_fill_rate_pct": 90.65,
+    "total_stockout_days": 581,
+    "mean_stockout_days_per_series": 1.94,
+    "total_initial_inventory_simulated": 38749.0,
+    "total_safety_stock": 12645.27,
+    "total_recommended_day1_order_qty": 51394.27,
+    "total_replenishment_ordered": 163587.3,
+    "total_replenishment_received": 126472.03,
+    "total_average_inventory": 28266.04,
+    "total_ending_inventory": 15861.16,
+    "total_ending_on_order": 37115.27,
+    "total_estimated_excess_inventory": 85.0,
+    "by_category": {
+      "FOODS": {
+        "series_count": 275,
+        "total_actual_demand": 151352.0,
+        "unfulfilled_demand": 10840.47,
+        "portfolio_fill_rate_pct": 92.84,
+        "stockout_days": 569,
+        "ending_inventory": 13857.58,
+        "estimated_excess_inventory": 85.0
+      },
+      "HOBBIES": {
+        "series_count": 3,
+        "total_actual_demand": 1119.0,
+        "unfulfilled_demand": 0.0,
+        "portfolio_fill_rate_pct": 100.0,
+        "stockout_days": 0,
+        "ending_inventory": 253.13,
+        "estimated_excess_inventory": 0.0
+      },
+      "HOUSEHOLD": {
+        "series_count": 22,
+        "total_actual_demand": 7891.0,
+        "unfulfilled_demand": 161.66,
+        "portfolio_fill_rate_pct": 97.95,
+        "stockout_days": 12,
+        "ending_inventory": 1750.45,
+        "estimated_excess_inventory": 0.0
+      }
+    }
+  },
+  "limitations": [
+    "Simulated inventory figures are retrospective estimates, NOT actual Walmart historical inventory.",
+    "Opening inventory, supplier lead time, review period, and service level are configurable assumptions.",
+    "Safety stock uses variability of the daily forecast profile as a proxy rather than out-of-sample forecast error variance.",
+    "Evaluated on the 300 top-volume Stage B series only \u2014 not representative of the full 30,490-series M5 dataset.",
+    "Assumes deterministic lead time, no minimum order quantities (MOQs), no case packs, no holding/stockout cost optimization, and no shelf-life constraints.",
+    "Series with zero actual sales during d_1914 to d_1941 (e.g., temporary stockouts or discontinued items) may show elevated simulated excess inventory when forecasts are positive."
+  ]
+}

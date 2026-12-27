@@ -1,0 +1,102 @@
+# Raw and intermediate/processed datasets (M5 CSVs exceed GitHub's 100 MB limit)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments & conda exports
+venv/
+ENV/
+env/
+.venv/
+.venv
+env.bak/
+venv.bak/
+conda-env.yml
+anaconda-environment.yml
+
+# IDEs & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Jupyter Notebook checkpoints & caches
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.jupyter/
+.cache/
+*.cache
+
+# Large / binary model artifacts (keep the compact LightGBM baseline model text file)
+models/*.pkl
+models/*.joblib
+models/*.h5
+models/*.pt
+models/*.pth
+!models/.gitkeep
+!models/baseline_lightgbm_model.txt
+
+# Logs & temporary files
+logs/
+*.log
+*.tmp
+*.temp
+~*
+
+# Secrets & local environment configuration
+.env
+.env.local
+.env.*.local
+kaggle.json
+.streamlit/secrets.toml
+
+# Local troubleshooting scripts, logs, superseded drafts, and stale pre-fix reports
+check_env.py
+check_env_log.txt
+quick_test.py
+test_environment.py
+test_environment.log
+stage_b_output.txt
+stage_b_run.py
+stage_b_simple.py
+stage_b_training.py
+STAGE_B_BLOCKER.md
+EXECUTION_REPORT.md
+STAGE_A_SUMMARY.md
+DATA_VALIDATION.md
+VERIFICATION_REPORT.md
+reports/metrics/STAGE_B_REPORT.md
